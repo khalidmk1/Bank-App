@@ -1,0 +1,60 @@
+<div class="container mt-5">
+  <div class="card col-md-6 offset-3 mt-2 shadow">
+    <div class="card-header bg-primary text-white fw-bold">New Customer</div>
+    <div class="card-body">
+      <form [formGroup]="newCustomerFormGroup" (ngSubmit)="handleSaveCustomer()">
+
+        <!-- Name -->
+        <div class="form-group mb-3">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            formControlName="name"
+            placeholder="Enter name"
+          />
+          <span
+            class="text-danger small"
+            *ngIf="newCustomerFormGroup.controls['name'].touched && newCustomerFormGroup.controls['name'].errors?.['required']"
+          >
+            Name is required.
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="Enter email"
+          />
+          <span
+            class="text-danger small"
+            *ngIf="newCustomerFormGroup.controls['email'].touched && newCustomerFormGroup.controls['email'].errors?.['required']"
+          >
+            Email is required.
+          </span>
+          <span
+            class="text-danger small"
+            *ngIf="newCustomerFormGroup.controls['email'].touched && newCustomerFormGroup.controls['email'].errors?.['email']"
+          >
+            Email is not valid.
+          </span>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="newCustomerFormGroup.invalid"
+        >
+          Save
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

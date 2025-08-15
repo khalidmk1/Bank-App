@@ -1,0 +1,7 @@
+.custom-navbar {
+  background: linear-gradient(90deg, #004e92, #000428);
+}
+
+.nav-link:hover {
+  color: #ffd700 !important;
+}

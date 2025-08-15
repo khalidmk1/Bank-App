@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg custom-navbar shadow px-4">
+  <a class="navbar-brand text-white fw-bold d-flex align-items-center" routerLink="/">
+    <i class="fas fa-credit-card me-2" style="color: #1abc9c;"></i> E-Bank
+  </a>
+
+  <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- Left links -->
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/customers">
+          <i class="fas fa-users me-1" style="color: #1abc9c;"></i> Customers
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/admin/accounts">
+          <i class="fas fa-wallet me-1" style="color: #1abc9c;"></i> Accounts
+        </a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+          <i class="fas fa-cogs me-1" style="color: #1abc9c;"></i> Customers
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" routerLink="/admin/customers">Search Customers</a></li>
+          <li *ngIf="authService.roles.includes('ADMIN')"><a class="dropdown-item" routerLink="/admin/new-customer">New Customer</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- Right dropdowns -->
+    <ul class="navbar-nav ms-auto" *ngIf="authService.isAuthenticated">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+          <i class="fas fa-user-shield me-1" style="color: #1abc9c;"></i> {{authService.username}}
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" routerLink="/admin/profile">Profile</a></li>
+          <li><a (click)="handlelogout()" class="dropdown-item">Logout</a></li>
+
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>

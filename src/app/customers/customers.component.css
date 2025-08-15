@@ -1,0 +1,12 @@
+.bg-gradient-primary {
+  background: linear-gradient(90deg, #004e92, #000428);
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.card-header {
+  border-bottom: none;
+}

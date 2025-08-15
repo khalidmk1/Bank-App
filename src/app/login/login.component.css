@@ -1,0 +1,22 @@
+
+
+.btn-warning {
+  background-color: #ffd700;
+  border: none;
+}
+
+.btn-warning:hover {
+  background-color: #e6c200;
+}
+
+.input-group-text {
+  border-right: none;
+}
+
+.form-control {
+  border-left: none;
+}
+
+.card {
+  backdrop-filter: blur(5px);
+}

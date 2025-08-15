@@ -1,0 +1,110 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="border rounded" style="background-color: #f8f9fa;">
+        <div class="p-2 border-bottom d-flex align-items-center" style="background-color: #004e92; color: white;">
+          <i class="fas fa-wallet me-2" style="color: #1abc9c;"></i>
+          <strong>Account Details</strong>
+        </div>
+        <div class="p-3">
+          <form [formGroup]="accountFormGroup" (ngSubmit)="handleSearchAccount()" class="mb-3">
+            <div class="input-group">
+              <span class="input-group-text">Account ID</span>
+              <input type="text" formControlName="accountId" class="form-control" placeholder="Enter ID">
+              <button type="submit" class="btn btn-outline-primary">
+                <i class="bi bi-search"></i>Search
+              </button>
+            </div>
+          </form>
+           <ng-template #errorTemplate>
+             <ng-container *ngIf="errorMessage ; else loading">
+               <div class="text-danger">{{errorMessage}}</div>
+             </ng-container>
+             <ng-template #loading>
+                Loading ...
+             </ng-template>
+           </ng-template>
+          <ng-container *ngIf="accountObservable | async as accountDetails ">
+            <p class="mb-1"><strong>Account ID:</strong> {{accountDetails.accountId}}</p>
+            <p class="mb-3"><strong>Balance:</strong> {{accountDetails.balance | number : '1.2-2'}}</p>
+
+            <table class="table table-sm table-bordered table-hover">
+              <thead style="background-color: #000428; color: white;">
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let op of accountDetails.accountOperationDTOS">
+                <td>{{op.id}}</td>
+                <td>{{op.operationDate | date:'dd-MM-yyyy : HH:mm:ss'}}</td>
+                <td>{{op.type}}</td>
+                <td>{{op.amount | number:'1.2-2'}}</td>
+              </tr>
+              </tbody>
+            </table>
+            <div class="d-flex flex-wrap">
+              <button
+                *ngFor="let item of [].constructor(accountDetails.totalPage); let page = index"
+                class="btn btn-sm me-1 mb-1"
+                [ngClass]="page == currentPage ? 'btn-primary' : 'btn-outline-primary'"
+                (click)="gotoPge(page)">
+                {{ page }}
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="border rounded" style="background-color: #f8f9fa;" *ngIf="accountObservable">
+        <div class="p-2 border-bottom d-flex align-items-center" style="background-color: #004e92; color: white;">
+          <i class="fas fa-credit-card me-2" style="color: #1abc9c;"></i>
+          <strong>Account Operation</strong>
+        </div>
+        <div class="p-3" *ngIf="authService.roles.includes('ADMIN')">
+          <form [formGroup]="operationFormGroup" (ngSubmit)="handleAccountOperation()" method="post">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Operation Type:</label><br>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">
+                <label class="form-check-label">DEBIT</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">
+                <label class="form-check-label">CREDIT</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" formControlName="operationType" value="TRANSFER">
+                <label class="form-check-label">TRANSFER</label>
+              </div>
+            </div>
+
+            <div class="mb-2" *ngIf="operationFormGroup.value.operationType=='TRANSFER'">
+              <label class="form-label">Account Destination:</label>
+              <input type="text" formControlName="accountDestination" class="form-control">
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">Amount:</label>
+              <input type="number" formControlName="amount" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description:</label>
+              <input type="text" formControlName="description" class="form-control">
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn custom-btn text-white">
+                <i class="bi bi-check-circle me-1"></i> Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

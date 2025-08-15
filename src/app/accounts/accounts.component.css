@@ -1,0 +1,15 @@
+.navbar .nav-link:hover {
+  color: #ffd700 !important;
+}
+.custom-btn {
+  background: linear-gradient(90deg, #004e92, #000428);
+  border: none;
+  transition: 0.3s ease-in-out;
+}
+
+.custom-btn:hover {
+  background: linear-gradient(90deg, #000428, #004e92);
+  opacity: 0.9;
+  color: #ffd700 !important;
+}
+
